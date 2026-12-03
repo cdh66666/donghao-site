@@ -3,134 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星猫工作室 · Starcat Studio｜机器人与智能硬件</title>
-<meta name="description" content="星猫工作室：从电路板、固件到机器人强化学习，一站式做出能动起来的智能硬件。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<title>动号科技｜把想法做成能动起来的硬件</title>
+<meta name="description" content="深圳动号科技有限公司：机器人、智能硬件、电路与 AI 控制，一站式做出能动起来的产品。">
 <style>
-:root{--bg:#0b0f17;--card:#141a26;--line:#232c3d;--fg:#e8edf5;--mut:#93a0b4;--acc:#ffcf3f;--acc2:#4fc3f7}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+html,body{height:100%}
+body{font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo span{color:var(--acc)}
-nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--mut)}
-nav ul a:hover{color:var(--fg)}
-.hero{position:relative;overflow:hidden;padding:96px 0 80px}
-.hero .top{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.tag{display:inline-block;font-size:13px;color:var(--acc);border:1px solid rgba(255,207,63,.4);border-radius:99px;padding:4px 14px;margin-bottom:20px}
-h1{font-size:48px;line-height:1.2;font-weight:800;margin-bottom:20px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:18px;margin-bottom:32px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{padding:12px 26px;border-radius:10px;font-weight:600;font-size:15px}
-.btn.p{background:var(--acc);color:#111}.btn.s{border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.08)}
-.hero img{width:100%;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.stat b{display:block;font-size:30px;white-space:nowrap;color:var(--acc)}.stat span{color:var(--mut);font-size:14px}
-section{padding:80px 0}
-h2{font-size:32px;margin-bottom:10px}.sub{color:var(--mut);margin-bottom:40px}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-.svc i{font-style:normal;font-size:30px}.svc h3{margin:12px 0 6px;font-size:19px}.svc p{color:var(--mut);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#3a4760}
-.card .im{aspect-ratio:16/10;background:#0f141e;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover}
-.card .im.contain img{object-fit:contain}
-.card .tx{padding:18px 20px 22px}
-.card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--mut);font-size:14px}
-.chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.chips b{font-weight:500;font-size:12px;color:var(--acc2);background:rgba(79,195,247,.1);border-radius:6px;padding:2px 8px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.flow div{border-top:3px solid var(--acc);background:var(--card);border-radius:0 0 14px 14px;padding:22px}
-.flow div::before{counter-increment:s;content:"0" counter(s);color:var(--acc);font-weight:800;font-size:22px}
-.flow h3{margin:6px 0;font-size:17px}.flow p{color:var(--mut);font-size:14px}
-.contact{background:linear-gradient(135deg,#1a2233,#121826);border:1px solid var(--line);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
-.contact ul{list-style:none;display:grid;gap:12px}
-.contact li{background:rgba(255,255,255,.04);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px}
-.contact li span{color:var(--mut)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px;text-align:center}
-@media(max-width:900px){h1{font-size:34px}.hero .top,.contact{grid-template-columns:1fr}.svc,.grid{grid-template-columns:1fr 1fr}.flow,.stats{grid-template-columns:1fr 1fr}nav ul{display:none}}
-@media(max-width:560px){.svc,.grid,.flow{grid-template-columns:1fr}.contact{padding:28px}}
+nav{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc(50% - 560px));background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);z-index:10;font-size:13px}
+nav .logo{font-weight:600;font-size:16px;letter-spacing:.5px}
+nav ul{display:flex;gap:28px;list-style:none;color:#a1a1a6}
+nav ul a:hover,nav ul a.on{color:#f5f5f7}
+.pages{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.page{height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:64px 24px 40px;text-align:center}
+/* 首屏：自动轮播 */
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 90px;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide .eyebrow{font-size:17px;color:#f5a623;font-weight:600;margin-bottom:6px}
+.slide h1{font-size:clamp(36px,6vw,64px);font-weight:700;letter-spacing:-.5px;line-height:1.08}
+.slide p{font-size:clamp(17px,2vw,22px);color:#a1a1a6;margin:12px 0 26px;max-width:720px}
+.slide .media{width:min(720px,88vw);height:min(36vh,380px);display:flex;align-items:center;justify-content:center}
+.slide .media video{max-width:100%;max-height:100%;border-radius:18px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}.tags span{font-size:13px;color:#d2d2d7;border:1px solid #424245;border-radius:980px;padding:4px 14px}
+.slide .media img{max-width:100%;max-height:100%;border-radius:18px;object-fit:contain;transform:scale(.96);transition:transform 6s ease}
+.slide.on .media img{transform:scale(1)}
+.slide .more{margin-top:16px;font-size:17px;color:#2997ff}
+.slide .more:hover{text-decoration:underline}
+.dots{position:absolute;bottom:34px;display:flex;gap:10px;z-index:2}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#555;cursor:pointer;transition:all .3s}
+.dots button.on{width:26px;border-radius:4px;background:#f5f5f7}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f5f5f7;font-size:22px;cursor:pointer;z-index:2}
+.arrow:hover{background:rgba(255,255,255,.16)}.arrow.l{left:max(16px,calc(50% - 560px))}.arrow.r{right:max(16px,calc(50% - 560px))}
+/* 第二屏：能力 */
+.page.light{background:#f5f5f7;color:#1d1d1f}
+.page h2{font-size:clamp(32px,5vw,52px);font-weight:700;letter-spacing:-.4px}
+.page .sub{font-size:clamp(17px,2vw,21px);color:#6e6e73;margin:10px 0 44px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1040px,100%)}
+.cap{background:#fff;border-radius:22px;padding:30px 24px;text-align:left}
+.cap .ic{font-size:34px}.cap h3{font-size:21px;margin:12px 0 6px}.cap p{font-size:15px;color:#6e6e73;line-height:1.6}
+.nums{display:flex;gap:56px;margin-top:44px;flex-wrap:wrap;justify-content:center}
+.nums b{display:block;font-size:40px;font-weight:700}.nums span{font-size:14px;color:#6e6e73}
+/* 第三屏：联系 */
+.contact{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.contact a{display:block;min-width:260px;padding:26px 30px;border-radius:22px;background:#1d1d1f;text-align:left;transition:background .2s}
+.contact a:hover{background:#2c2c2e}
+.contact small{display:block;color:#a1a1a6;font-size:14px;margin-bottom:6px}.contact b{font-size:22px;font-weight:600}
+.btn{display:inline-block;margin-top:34px;padding:12px 26px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px}
+footer{position:absolute;bottom:18px;font-size:12px;color:#6e6e73}
+@media(max-width:760px){nav ul{display:none}.caps{grid-template-columns:1fr}.cap{padding:20px}.arrow{display:none}.page.light .caps .cap:nth-child(n+4){display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="#">星猫<span>工作室</span></a>
-  <ul><li><a href="#svc">我们做什么</a></li><li><a href="#work">项目案例</a></li><li><a href="#flow">合作流程</a></li><li><a href="#contact">联系我们</a></li></ul>
-</div></nav>
+<nav><a class="logo" href="#home">动号科技</a><ul><li><a href="#home">作品</a></li><li><a href="#cap">我们做什么</a></li><li><a href="#contact">联系我们</a></li></ul></nav>
+<div class="pages" id="pages">
 
-<header class="hero"><div class="wrap top">
-  <div>
-    <div class="tag">机器人 · 智能硬件 · 开源</div>
-    <h1>把想法做成<br><em>能动起来的硬件</em></h1>
-    <p class="lead">从电路板、固件、结构件到上位机和 AI 控制算法，一个团队做到底。小批量原型、教学套件、定制设备都可以找我们。</p>
-    <div class="btns"><a class="btn p" href="#contact">聊聊你的项目</a><a class="btn s" href="#work">看看我们做过的</a></div>
+<section class="page" id="home">
+  <div class="slides" id="slides"></div>
+  <button class="arrow l" onclick="go(cur-1)" aria-label="上一个">‹</button>
+  <button class="arrow r" onclick="go(cur+1)" aria-label="下一个">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="page light" id="cap">
+  <h2>从电路板到 AI，一个团队做到底。</h2>
+  <p class="sub">小批量原型、教学套件、定制设备，少找几家外包。</p>
+  <div class="caps">
+    <div class="cap"><div class="ic">🔌</div><h3>电路与固件</h3><p>原理图、PCB、打样焊接；ESP32 / STM32 固件，电机驱动、传感器、无线。</p></div>
+    <div class="cap"><div class="ic">🤖</div><h3>机器人与 AI 控制</h3><p>四足、双足、机械臂；强化学习仿真训练到真机部署。</p></div>
+    <div class="cap"><div class="ic">🧩</div><h3>结构与交互</h3><p>3D 建模与打印、快拆结构；上位机与网页调试台，手机就能用。</p></div>
   </div>
-  <img src="img/hero-drone.jpg" alt="自研 ESP32-S3 微型四轴无人机 3D 渲染">
-</div>
-<div class="wrap"><div class="stats">
-  <div class="stat"><b>30+</b><span>开源项目</span></div>
-  <div class="stat"><b>全栈</b><span>电路 · 固件 · 结构 · 软件</span></div>
-  <div class="stat"><b>1 m/s</b><span>双足机器人 RL 行走</span></div>
-  <div class="stat"><b>48V 15A</b><span>自研 FOC 驱动器</span></div>
-</div></div>
-</header>
+  <div class="nums"><div><b>30+</b><span>完成的项目</span></div><div><b>1 m/s</b><span>双足机器人行走</span></div><div><b>48V 15A</b><span>自研电机驱动</span></div></div>
+</section>
 
-<section id="svc"><div class="wrap">
-  <h2>我们做什么</h2><p class="sub">硬件、软件、算法一条龙，少找几家外包。</p>
-  <div class="svc">
-    <div><i>🔌</i><h3>电路板设计</h3><p>原理图、PCB、打样焊接，电机驱动、电源、传感器、无线模块都做过。</p></div>
-    <div><i>🧠</i><h3>嵌入式固件</h3><p>ESP32 / STM32 / Arduino，飞控、电机闭环、总线舵机、Wi-Fi/蓝牙通信。</p></div>
-    <div><i>🤖</i><h3>机器人与强化学习</h3><p>四足、双足、机械臂；仿真训练到真机部署，附可视化调试台。</p></div>
-    <div><i>🧩</i><h3>结构与 3D 打印</h3><p>SolidWorks / Fusion 建模，快拆结构、夹具、外壳，打印即装。</p></div>
-    <div><i>🖥️</i><h3>上位机与网页工具</h3><p>串口/无线调试网页、数据曲线、一键烧录，手机也能用。</p></div>
-    <div><i>👁️</i><h3>视觉识别</h3><p>小样本目标检测，从拍图、标注到部署，如福寿螺卵识别。</p></div>
-  </div>
-</div></section>
-
-<section id="work" style="padding-top:20px"><div class="wrap">
-  <h2>项目案例</h2><p class="sub">每个项目都在 GitHub 开源，点开就能看到图纸和代码。</p>
-  <div class="grid">
-    <a class="card" href="https://github.com/cdh66666/mini-drone" target="_blank"><div class="im"><img loading="lazy" src="img/drone-pcb.jpg" alt=""></div><div class="tx"><h3>ESP32-S3 微型四轴</h3><p>自制飞控板、固件、电脑调试台和飞行录像分析，从零到起飞。</p><div class="chips"><b>PCB</b><b>飞控</b><b>上位机</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/xgoduck-walk" target="_blank"><div class="im"><img loading="lazy" src="img/duck.webp" alt=""></div><div class="tx"><h3>小鸭子双足行走</h3><p>强化学习从零训练行走策略，地毯上前进约 1 m/s，可转向、原地转。</p><div class="chips"><b>强化学习</b><b>MuJoCo</b><b>双足</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/Starcat_FOC" target="_blank"><div class="im"><img loading="lazy" src="img/foc.jpg" alt=""></div><div class="tx"><h3>星猫 FOC 大功率驱动器</h3><p>48V / 15A 单路无刷电机驱动板，适合机器人关节和动力平台。</p><div class="chips"><b>电机驱动</b><b>PCB</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/dual-esp32-motor-force-feedback" target="_blank"><div class="im"><img loading="lazy" src="img/ff.webp" alt=""></div><div class="tx"><h3>双电机力反馈</h3><p>两块 ESP32-S3 级联，1 Mbaud 同步总线，主从双向力反馈。</p><div class="chips"><b>闭环控制</b><b>力反馈</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/piano-glove" target="_blank"><div class="im"><img loading="lazy" src="img/piano.jpg" alt=""></div><div class="tx"><h3>钢琴手套</h3><p>穿戴式手指姿态与力度感知，带力反馈，可做练琴引导和 MIDI 演奏。</p><div class="chips"><b>可穿戴</b><b>传感</b><b>网页</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/Cable_driven_massage" target="_blank"><div class="im"><img loading="lazy" src="img/massage.webp" alt=""></div><div class="tx"><h3>绳驱按摩设备</h3><p>四路绳驱曲面运动平台，舵机直连控制，网页上画轨迹就能跑。</p><div class="chips"><b>绳驱</b><b>舵机</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/snail-egg-detector" target="_blank"><div class="im"><img loading="lazy" src="img/snail.jpg" alt=""></div><div class="tx"><h3>福寿螺卵识别</h3><p>野外照片和视频里自动框出福寿螺卵，用于农田巡检。</p><div class="chips"><b>视觉</b><b>目标检测</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/robot-rl-academy" target="_blank"><div class="im"><img loading="lazy" src="img/rl.jpg" alt=""></div><div class="tx"><h3>机器人强化学习课堂</h3><p>浏览器里就能跑的入门课程和实验，适合教学和培训。</p><div class="chips"><b>教学</b><b>强化学习</b></div></div></a>
-    <a class="card" href="https://github.com/cdh66666/mini-drone" target="_blank"><div class="im contain"><img loading="lazy" src="img/stand.jpg" alt=""></div><div class="tx"><h3>无人机调参台架</h3><p>3D 打印的安全调参支架，室内也能放心调 PID。</p><div class="chips"><b>结构</b><b>3D 打印</b></div></div></a>
-  </div>
-</div></section>
-
-<section id="flow" style="padding-top:20px"><div class="wrap">
-  <h2>合作流程</h2><p class="sub">小项目一两周出原型，过程全程可见。</p>
-  <div class="flow">
-    <div><h3>聊需求</h3><p>说说要做什么、预算和时间，我们给出可行方案。</p></div>
-    <div><h3>出方案</h3><p>器件选型、结构草图和报价，确认后开工。</p></div>
-    <div><h3>做原型</h3><p>打板、打印、写代码，阶段性发视频和调试数据。</p></div>
-    <div><h3>交付</h3><p>实物 + 图纸 + 源码 + 使用说明，后续可小批量。</p></div>
-  </div>
-</div></section>
-
-<section id="contact" style="padding-top:20px"><div class="wrap">
+<section class="page" id="contact">
+  <h2>有想法？来聊聊。</h2>
+  <p class="sub" style="color:#a1a1a6">定制设备、教学套件、毕设与竞赛、小批量生产。</p>
   <div class="contact">
-    <div><h2>有想法？来聊聊</h2><p class="sub" style="margin:0">定制设备、教学套件、毕设和竞赛指导、小批量生产都可以。</p></div>
-    <ul>
-      <li><span>GitHub</span><a href="https://github.com/cdh66666" target="_blank">github.com/cdh66666</a></li>
-      <li><span>邮箱</span><b>待补充</b></li>
-      <li><span>微信</span><b>待补充</b></li>
-    </ul>
+    <a href="tel:13066122605"><small>电话 / 微信</small><b>130 6612 2605</b></a>
+    <a href="mailto:3076388603@qq.com"><small>邮箱</small><b>3076388603@qq.com</b></a>
   </div>
-</div></section>
+  <a class="btn" id="douyin" href="#" style="display:none" target="_blank">在抖音看更多</a>
+  <footer>© 2026 深圳动号科技有限公司 · donghao.diy</footer>
+</section>
+</div>
 
-<footer>© 2026 星猫工作室 Starcat Studio · donghao.diy</footer>
+<script>
+const items = [
+  {e:'微型四轴无人机', t:'掌心大小，自己会飞。', p:'从电路板、飞控固件到电脑调试台全部自研，飞行录像自动分析轨迹。', tags:['ESP32-S3 自研飞控','电脑实时调参','飞行轨迹分析'], img:'img/hero-drone.jpg'},
+  {e:'双足小鸭子', t:'从零学会走路。', p:'在仿真里用强化学习训练上千万步，再部署到真机：能走、能转、摔倒自己爬起来。', tags:['强化学习','约 1 m/s 行走','仿真到真机'], img:'img/duck2.webp'},
+  {e:'星猫 FOC 驱动器', t:'48V 15A，小身材大力气。', p:'单路无刷电机矢量控制驱动板，电流环、速度环、位置环全套调通，适合机器人关节。', tags:['48V / 15A','FOC 矢量控制','三环调速'], img:'img/foc.jpg'},
+  {e:'双电机力反馈', t:'推一下，另一边也感觉得到。', p:'两块 ESP32-S3 级联，高速同步总线；一边动，另一边实时跟随并把阻力传回来。', tags:['1 Mbaud 同步总线','主从双向','力/位置闭环'], img:'img/ff2.webp'},
+  {e:'钢琴手套', t:'戴上它，手指会被引导。', p:'穿戴式手指姿态与力度感知，带力反馈；手机上看练琴数据，还能直接当 MIDI 乐器弹。', tags:['手指姿态 + 力度','力反馈引导','MIDI 演奏'], img:'img/piano.jpg'},
+  {e:'绳驱按摩平台', t:'在网页上画轨迹，它就照着动。', p:'四路绳索驱动曲面运动平台：上电自动校准，网页上画出路线，四台电机同步换算执行。', tags:['4 路绳驱','自动校准','网页画轨迹'], img:'img/massage2.webp'},
+  {e:'福寿螺卵识别', t:'找到它，再瞄准它。', p:'摄像头实时框出福寿螺卵，云台带激光自动对准目标，用于田埂与水渠巡检。', tags:['实时检测','云台激光跟踪','农田巡检'], video:'img/snail.mp4'},
+];
+const S = document.getElementById('slides'), D = document.getElementById('dots');
+items.forEach((it, i) => {
+  const media = it.video ? `<video src="${it.video}" autoplay muted loop playsinline></video>` : `<img src="${it.img}" alt="${it.e}" ${i ? 'loading="lazy"' : ''}>`;
+  S.insertAdjacentHTML('beforeend', `<div class="slide"><div class="eyebrow">${it.e}</div><h1>${it.t}</h1><p>${it.p}</p><div class="media">${media}</div><div class="tags">${it.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="more" href="#contact">想做类似的？联系我们 ›</a></div>`);
+  const b = document.createElement('button'); b.onclick = () => go(i); b.setAttribute('aria-label', it.e); D.appendChild(b);
+});
+let cur = 0, timer = null;
+function go(i) {
+  cur = (i + items.length) % items.length;
+  [...S.children].forEach((el, k) => el.classList.toggle('on', k === cur));
+  [...D.children].forEach((el, k) => el.classList.toggle('on', k === cur));
+  clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000);
+}
+go(0);
+S.addEventListener('mouseenter', () => clearInterval(timer));
+S.addEventListener('mouseleave', () => go(cur));
+// 触屏左右滑切换
+let sx = null;
+S.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+S.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+// 导航高亮
+const pages = document.getElementById('pages'), links = document.querySelectorAll('nav ul a');
+pages.addEventListener('scroll', () => { const idx = Math.round(pages.scrollTop / innerHeight); links.forEach((a, k) => a.classList.toggle('on', k === idx)); });
+</script>
 </body>
 </html>
