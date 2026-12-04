@@ -10,48 +10,79 @@
 html,body{height:100%}
 body{font-family:"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc(50% - 560px));background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);z-index:10;font-size:13px}
-nav .logo{font-weight:600;font-size:16px;letter-spacing:.5px}
-nav ul{display:flex;gap:28px;list-style:none;color:#a1a1a6}
+nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(32px,calc(50% - 700px));background:rgba(0,0,0,.76);backdrop-filter:saturate(180%) blur(20px);z-index:10;font-size:17px}
+nav .logo{font-weight:700;font-size:22px;letter-spacing:.5px}
+nav ul{display:flex;gap:38px;list-style:none;color:#a1a1a6}
 nav ul a:hover,nav ul a.on{color:#f5f5f7}
 .pages{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-.page{height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:64px 24px 40px;text-align:center}
-/* 首屏：自动轮播 */
+.page{min-height:100vh;height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:84px 32px 48px;text-align:center}
+/* 首屏：自动轮播（放大至 ~150% 视觉比例） */
 .slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 90px;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px 32px 92px;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .slide.on{opacity:1;pointer-events:auto}
-.slide .eyebrow{font-size:17px;color:#f5a623;font-weight:600;margin-bottom:6px}
-.slide h1{font-size:clamp(36px,6vw,64px);font-weight:700;letter-spacing:-.5px;line-height:1.08}
-.slide p{font-size:clamp(17px,2vw,22px);color:#a1a1a6;margin:12px 0 26px;max-width:720px}
-.slide .media{width:min(720px,88vw);height:min(36vh,380px);display:flex;align-items:center;justify-content:center}
-.slide .media video{max-width:100%;max-height:100%;border-radius:18px}
-.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}.tags span{font-size:13px;color:#d2d2d7;border:1px solid #424245;border-radius:980px;padding:4px 14px}
-.slide .media img{max-width:100%;max-height:100%;border-radius:18px;object-fit:contain;transform:scale(.96);transition:transform 6s ease}
+.slide .eyebrow{font-size:22px;color:#f5a623;font-weight:600;margin-bottom:8px;letter-spacing:.4px}
+.slide h1{font-size:clamp(46px,6.8vw,84px);font-weight:700;letter-spacing:-.8px;line-height:1.08}
+.slide p{font-size:clamp(20px,2.2vw,28px);color:#b0b0b5;margin:16px 0 30px;max-width:920px;line-height:1.45}
+.slide .media{width:min(920px,90vw);height:min(42vh,460px);display:flex;align-items:center;justify-content:center}
+.slide .media video{max-width:100%;max-height:100%;border-radius:22px}
+.tags{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.tags span{font-size:17px;color:#e5e5ea;border:1px solid #48484a;border-radius:980px;padding:7px 20px}
+.slide .media img{max-width:100%;max-height:100%;border-radius:22px;object-fit:contain;transform:scale(.96);transition:transform 6s ease}
 .slide.on .media img{transform:scale(1)}
-.slide .more{margin-top:16px;font-size:17px;color:#2997ff}
+.slide .more{margin-top:20px;font-size:21px;color:#2997ff;font-weight:500}
 .slide .more:hover{text-decoration:underline}
-.dots{position:absolute;bottom:34px;display:flex;gap:10px;z-index:2}
-.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#555;cursor:pointer;transition:all .3s}
-.dots button.on{width:26px;border-radius:4px;background:#f5f5f7}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f5f5f7;font-size:22px;cursor:pointer;z-index:2}
-.arrow:hover{background:rgba(255,255,255,.16)}.arrow.l{left:max(16px,calc(50% - 560px))}.arrow.r{right:max(16px,calc(50% - 560px))}
+.dots{position:absolute;bottom:34px;display:flex;gap:12px;z-index:2}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#555;cursor:pointer;transition:all .3s}
+.dots button.on{width:34px;border-radius:5px;background:#f5f5f7}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f5f5f7;font-size:28px;cursor:pointer;z-index:2}
+.arrow:hover{background:rgba(255,255,255,.2)}
+.arrow.l{left:max(20px,calc(50% - 700px))}
+.arrow.r{right:max(20px,calc(50% - 700px))}
 /* 第二屏：能力 */
 .page.light{background:#f5f5f7;color:#1d1d1f}
-.page h2{font-size:clamp(32px,5vw,52px);font-weight:700;letter-spacing:-.4px}
-.page .sub{font-size:clamp(17px,2vw,21px);color:#6e6e73;margin:10px 0 44px}
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1040px,100%)}
-.cap{background:#fff;border-radius:22px;padding:30px 24px;text-align:left}
-.cap .ic{font-size:34px}.cap h3{font-size:21px;margin:12px 0 6px}.cap p{font-size:15px;color:#6e6e73;line-height:1.6}
-.nums{display:flex;gap:56px;margin-top:44px;flex-wrap:wrap;justify-content:center}
-.nums b{display:block;font-size:40px;font-weight:700}.nums span{font-size:14px;color:#6e6e73}
-/* 第三屏：联系 */
-.contact{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.contact a{display:block;min-width:260px;padding:26px 30px;border-radius:22px;background:#1d1d1f;text-align:left;transition:background .2s}
-.contact a:hover{background:#2c2c2e}
-.contact small{display:block;color:#a1a1a6;font-size:14px;margin-bottom:6px}.contact b{font-size:22px;font-weight:600}
-.btn{display:inline-block;margin-top:34px;padding:12px 26px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px}
-footer{position:absolute;bottom:18px;font-size:12px;color:#6e6e73}
-@media(max-width:760px){nav ul{display:none}.caps{grid-template-columns:1fr}.cap{padding:20px}.arrow{display:none}.page.light .caps .cap:nth-child(n+4){display:none}}
+.page h2{font-size:clamp(40px,5.4vw,68px);font-weight:700;letter-spacing:-.6px;line-height:1.12}
+.page .sub{font-size:clamp(20px,2.2vw,27px);color:#6e6e73;margin:14px 0 46px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:min(1260px,100%)}
+.cap{background:#fff;border-radius:26px;padding:38px 32px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.04)}
+.cap .ic{font-size:44px}
+.cap h3{font-size:27px;margin:16px 0 10px}
+.cap p{font-size:19px;color:#6e6e73;line-height:1.65}
+.nums{display:flex;gap:76px;margin-top:52px;flex-wrap:wrap;justify-content:center}
+.nums b{display:block;font-size:54px;font-weight:700}
+.nums span{font-size:18px;color:#6e6e73}
+/* 第三屏：联系与在线咨询留言 */
+.contact-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(340px,560px);gap:32px;width:min(1020px,100%);align-items:stretch;margin-top:8px}
+.contact-info{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.info-card{padding:28px 32px;border-radius:24px;background:#1d1d1f;text-align:left;user-select:text}
+.info-card small{display:block;color:#a1a1a6;font-size:16px;margin-bottom:8px}
+.info-card b{display:block;font-size:26px;font-weight:600;color:#f5f5f7;letter-spacing:.3px;word-break:break-all}
+.inquiry{background:#1d1d1f;border-radius:24px;padding:30px 32px;text-align:left;display:flex;flex-direction:column;gap:14px}
+.inquiry h3{font-size:24px;font-weight:600;color:#f5f5f7;margin-bottom:2px}
+.inquiry .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inquiry input,.inquiry textarea{width:100%;border:1px solid #3a3a3c;background:#111;color:#f5f5f7;border-radius:14px;padding:14px 16px;font-size:17px;font-family:inherit;outline:none;transition:border-color .2s}
+.inquiry input:focus,.inquiry textarea:focus{border-color:#2997ff}
+.inquiry textarea{min-height:108px;resize:vertical;line-height:1.5}
+.inquiry .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.inquiry button{border:0;border-radius:980px;background:#0071e3;color:#fff;font-size:18px;font-weight:600;padding:13px 30px;cursor:pointer;transition:background .2s}
+.inquiry button:hover{background:#0077ed}
+.inquiry button:disabled{opacity:.6;cursor:not-allowed}
+.inquiry .status{font-size:15px;color:#a1a1a6}
+.inquiry .status.ok{color:#30d158}
+.inquiry .status.err{color:#ff9f0a}
+.btn{display:inline-block;margin-top:20px;padding:14px 30px;border-radius:980px;background:#0071e3;color:#fff;font-size:19px}
+footer{position:absolute;bottom:18px;font-size:14px;color:#6e6e73}
+@media(max-width:900px){
+  .page{height:auto;min-height:100vh;padding:88px 20px 64px}
+  body{overflow:auto}
+  .pages{height:auto;overflow:visible;scroll-snap-type:none}
+  .slides{position:relative;min-height:74vh}
+  nav ul{display:none}
+  .caps{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .inquiry .row{grid-template-columns:1fr}
+  .arrow{display:none}
+  footer{position:static;margin-top:28px}
+}
 </style>
 </head>
 <body>
@@ -78,10 +109,24 @@ footer{position:absolute;bottom:18px;font-size:12px;color:#6e6e73}
 
 <section class="page" id="contact">
   <h2>有想法？来聊聊。</h2>
-  <p class="sub" style="color:#a1a1a6">定制设备、教学套件、毕设与竞赛、小批量生产。</p>
-  <div class="contact">
-    <a href="tel:13066122605"><small>电话 / 微信</small><b>130 6612 2605</b></a>
-    <a href="mailto:3076388603@qq.com"><small>邮箱</small><b>3076388603@qq.com</b></a>
+  <p class="sub" style="color:#a1a1a6;margin-bottom:28px">定制设备、教学套件、毕设与竞赛、小批量生产。</p>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="info-card"><small>电话 / 微信（可复制）</small><b>130 6612 2605</b></div>
+      <div class="info-card"><small>邮箱（可复制）</small><b>3076388603@qq.com</b></div>
+    </div>
+    <form class="inquiry" id="inquiryForm">
+      <h3>在线咨询留言</h3>
+      <div class="row">
+        <input name="name" type="text" placeholder="你的称呼" required maxlength="60">
+        <input name="contact" type="text" placeholder="微信 / 手机号 / 邮箱" required maxlength="100">
+      </div>
+      <textarea name="idea" placeholder="简单说说你想做的硬件、功能目标或时间要求……" required maxlength="1500"></textarea>
+      <div class="actions">
+        <button type="submit" id="submitBtn">提交留言</button>
+        <span class="status" id="formStatus">提交后会直接发送至我们的联系邮箱</span>
+      </div>
+    </form>
   </div>
   <a class="btn" id="douyin" href="#" style="display:none" target="_blank">在抖音看更多</a>
   <footer>© 2026 深圳动号科技有限公司 · donghao.diy</footer>
@@ -101,7 +146,7 @@ const items = [
 const S = document.getElementById('slides'), D = document.getElementById('dots');
 items.forEach((it, i) => {
   const media = it.video ? `<video src="${it.video}" autoplay muted loop playsinline></video>` : `<img src="${it.img}" alt="${it.e}" ${i ? 'loading="lazy"' : ''}>`;
-  S.insertAdjacentHTML('beforeend', `<div class="slide"><div class="eyebrow">${it.e}</div><h1>${it.t}</h1><p>${it.p}</p><div class="media">${media}</div><div class="tags">${it.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="more" href="#contact">想做类似的？联系我们 ›</a></div>`);
+  S.insertAdjacentHTML('beforeend', `<div class="slide"><div class="eyebrow">${it.e}</div><h1>${it.t}</h1><p>${it.p}</p><div class="media">${media}</div><div class="tags">${it.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="more" href="#contact">想做类似的？在线留言 ›</a></div>`);
   const b = document.createElement('button'); b.onclick = () => go(i); b.setAttribute('aria-label', it.e); D.appendChild(b);
 });
 let cur = 0, timer = null;
@@ -114,14 +159,50 @@ function go(i) {
 go(0);
 S.addEventListener('mouseenter', () => clearInterval(timer));
 S.addEventListener('mouseleave', () => go(cur));
-// 触屏左右滑切换
 let sx = null;
 S.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
 S.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
-document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
-// 导航高亮
+document.addEventListener('keydown', e => {
+  if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
 const pages = document.getElementById('pages'), links = document.querySelectorAll('nav ul a');
 pages.addEventListener('scroll', () => { const idx = Math.round(pages.scrollTop / innerHeight); links.forEach((a, k) => a.classList.toggle('on', k === idx)); });
+
+// 在线咨询留言表单提交（直发 3076388603@qq.com，网络受限时自动复制兜底）
+const form = document.getElementById('inquiryForm');
+const statusEl = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  const name = String(fd.get('name') || '').trim();
+  const contact = String(fd.get('contact') || '').trim();
+  const idea = String(fd.get('idea') || '').trim();
+  if (!name || !contact || !idea) return;
+  submitBtn.disabled = true;
+  statusEl.className = 'status';
+  statusEl.textContent = '正在发送留言……';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/3076388603@qq.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: '动号科技官网新咨询：' + name, 称呼: name, 联系方式: contact, 项目想法: idea })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    form.reset();
+    statusEl.className = 'status ok';
+    statusEl.textContent = '已收到你的留言！我们会尽快通过你留的联系方式回复。';
+  } catch {
+    const text = `【动号科技咨询】称呼：${name}｜联系：${contact}｜想法：${idea}`;
+    try { await navigator.clipboard.writeText(text); } catch {}
+    statusEl.className = 'status err';
+    statusEl.textContent = '当前网络提交受限，已帮你复制留言内容，直接加微信 130 6612 2605 粘贴即可。';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
