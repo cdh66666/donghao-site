@@ -362,7 +362,7 @@ footer{position:absolute;bottom:16px;font-size:13.5px;color:#64748b;z-index:1}
 
 <script>
 const items = [
-  {e:'智能辅助进食系统', t:'舀起一勺，<span>平稳送到嘴边。</span>', p:'勺臂托住小臂，舀取后把勺面调平。送到嘴边时，使用者轻抬小臂取食，停留结束后勺臂自动回位。', tags:['三点示教','餐勺保平','停留时间可调'], video:'img/assisted-meal.mp4', poster:'img/assisted-meal.jpg', stages:[[0,'移向餐碗'],[1,'倾勺舀取'],[2.28,'抬平勺面'],[3,'保平送餐'],[5.1,'嘴边停留'],[5.5,'配合取食'],[7.1,'空勺回位']]},
+  {e:'智能辅助进食系统', t:'舀起一勺，<span>平稳送到嘴边。</span>', p:'勺臂托住小臂，舀取后把勺面调平。送到嘴边时，使用者轻抬小臂取食，停留结束后勺臂自动回位。', tags:['三点示教','餐勺保平','停留时间可调'], video:'img/assisted-meal.mp4', poster:'img/assisted-meal.jpg', stages:[[0,'肘部下探'],[0.65,'腕部翻转舀取'],[1.7,'腕部调平'],[2.85,'屈肘保平送口'],[5.25,'送达停留'],[6.7,'伸肘回位']]},
   {e:'二代视觉微型无人机 R7i', t:'四副桨，一圈防护。', p:'四组三叶桨收在护架内，电池沿机身中轴布置。转到机头，可以看到藏在前托里的视觉模组。', tags:['一体式护架','三叶桨','前置视觉模组'], video:'img/r7i-body-orbit.mp4', poster:'img/r7i-body-orbit.jpg'},
   {e:'微型四轴无人机', t:'掌心大小，自己会飞。', p:'从电路板、飞控固件到电脑调试台全部自研，飞行录像自动分析轨迹。', tags:['ESP32-S3 自研飞控','电脑实时调参','飞行轨迹分析'], img:'img/hero-drone.jpg'},
   {e:'双足小鸭子', t:'从零学会走路。', p:'在仿真里用强化学习训练上千万步，再部署到真机：能走、能转、摔倒自己爬起来。', tags:['强化学习','约 1 m/s 行走','仿真到真机'], img:'img/duck2.webp'},
@@ -375,7 +375,7 @@ const items = [
 const S = document.getElementById('slides'), D = document.getElementById('dots');
 items.forEach((it, i) => {
   const media = it.poster
-    ? `<video src="${it.video}" poster="${it.poster}" width="1200" height="800" muted playsinline preload="${i ? 'metadata' : 'auto'}" aria-label="${it.e}三维演示"></video><span class="frame-caption">${it.stages ? '功能演示 · 移向餐碗' : 'R7i · 整机渲染'}</span><button class="play-film" hidden aria-label="播放${it.e}动画">▶</button>`
+    ? `<video src="${it.video}" poster="${it.poster}" width="1200" height="800" muted playsinline preload="${i ? 'metadata' : 'auto'}" aria-label="${it.e}三维演示"></video><span class="frame-caption">${it.stages ? '功能演示 · 肘部下探' : 'R7i · 整机渲染'}</span><button class="play-film" hidden aria-label="播放${it.e}动画">▶</button>`
     : it.video
     ? `<video src="${it.video}" autoplay muted loop playsinline></video>`
     : `<img src="${it.img}" alt="${it.e}" ${i ? 'loading="lazy"' : ''}>`;
