@@ -119,6 +119,22 @@ nav ul a.on::after{
 }
 .slide .media img{transform:scale(.98);transition:transform 6s ease}
 .slide.on .media img{transform:scale(1)}
+.slide .media.motion{position:relative;height:auto}
+.slide .motion video{aspect-ratio:3/2;max-width:min(84vw,calc((44vh - 22px) * 1.5),657px)}
+.motion .frame-caption{
+  position:absolute;bottom:19px;left:20px;pointer-events:none;
+  padding:5px 10px;border:1px solid #ffffff35;border-radius:8px;
+  color:#fff;background:#0c2039d9;font-weight:600;font-size:13px;letter-spacing:.04em;
+}
+.motion .frame-caption::before{content:"";display:inline-block;width:6px;height:6px;
+  border-radius:50%;background:#4edadd;margin:0 7px 2px 0}
+.motion .play-film{position:absolute;inset:0;margin:auto;width:66px;height:46px;
+  border:1px solid #fff8;border-radius:14px;background:#0b2037dc;color:#fff;cursor:pointer}
+@media(max-width:760px){
+  .slide:has(.motion) h1 span{display:block}
+  .slide .motion video{max-width:min(82vw,48vh,480px)}
+  .motion .frame-caption{bottom:15px;left:15px;padding:3px 6px;font-size:11px}
+}
 
 .tags{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .tags span{
@@ -346,8 +362,8 @@ footer{position:absolute;bottom:16px;font-size:13.5px;color:#64748b;z-index:1}
 
 <script>
 const items = [
-  {e:'智能辅助进食系统', t:'托住小臂，帮你舀起这一勺。', p:'用手机设好手肘、餐碗和嘴边三个位置。勺臂协助舀取和送餐，最后由使用者主动抬起小臂进食。', tags:['三点示教','餐勺保平','停留时间可调'], img:'img/adaptive-eat-motion.webp'},
-  {e:'二代视觉微型无人机 R7i', t:'135 克全自研，自带眼睛会追目标。', p:'ESP32-S3 双核硬实时 500 Hz 飞控 + 光流定高 + 机载视觉避障与目标跟踪，纯 UDP 18 fps 图传与 50 Hz 低延迟遥控。', tags:['135 g 轻量化','500 Hz 双核飞控','视觉避障 / 跟踪','UDP 18 fps 图传'], video:'img/r7i-gen2.mp4'},
+  {e:'智能辅助进食系统', t:'舀起一勺，<span>平稳送到嘴边。</span>', p:'勺臂托住小臂，舀取后把勺面调平。送到嘴边时，使用者轻抬小臂取食，停留结束后勺臂自动回位。', tags:['三点示教','餐勺保平','停留时间可调'], video:'img/assisted-meal.mp4', poster:'img/assisted-meal.jpg', stages:[[0,'移向餐碗'],[1,'倾勺舀取'],[2.28,'抬平勺面'],[3,'保平送餐'],[5.1,'嘴边停留'],[5.5,'配合取食'],[7.1,'空勺回位']]},
+  {e:'二代视觉微型无人机 R7i', t:'四副桨，一圈防护。', p:'四组三叶桨收在护架内，电池沿机身中轴布置。转到机头，可以看到藏在前托里的视觉模组。', tags:['一体式护架','三叶桨','前置视觉模组'], video:'img/r7i-body-orbit.mp4', poster:'img/r7i-body-orbit.jpg'},
   {e:'微型四轴无人机', t:'掌心大小，自己会飞。', p:'从电路板、飞控固件到电脑调试台全部自研，飞行录像自动分析轨迹。', tags:['ESP32-S3 自研飞控','电脑实时调参','飞行轨迹分析'], img:'img/hero-drone.jpg'},
   {e:'双足小鸭子', t:'从零学会走路。', p:'在仿真里用强化学习训练上千万步，再部署到真机：能走、能转、摔倒自己爬起来。', tags:['强化学习','约 1 m/s 行走','仿真到真机'], img:'img/duck2.webp'},
   {e:'星猫 FOC 驱动器', t:'48V 15A，小身材大力气。', p:'单路无刷电机矢量控制驱动板，电流环、速度环、位置环全套调通，适合机器人关节。', tags:['48V / 15A','FOC 矢量控制','三环调速'], img:'img/foc.jpg'},
@@ -358,12 +374,14 @@ const items = [
 ];
 const S = document.getElementById('slides'), D = document.getElementById('dots');
 items.forEach((it, i) => {
-  const media = it.video
+  const media = it.poster
+    ? `<video src="${it.video}" poster="${it.poster}" width="1200" height="800" muted playsinline preload="${i ? 'metadata' : 'auto'}" aria-label="${it.e}三维演示"></video><span class="frame-caption">${it.stages ? '功能演示 · 移向餐碗' : 'R7i · 整机渲染'}</span><button class="play-film" hidden aria-label="播放${it.e}动画">▶</button>`
+    : it.video
     ? `<video src="${it.video}" autoplay muted loop playsinline></video>`
     : `<img src="${it.img}" alt="${it.e}" ${i ? 'loading="lazy"' : ''}>`;
   S.insertAdjacentHTML('beforeend',
     `<div class="slide"><div class="eyebrow">${it.e}</div><h1>${it.t}</h1><p>${it.p}</p>` +
-    `<div class="media">${media}</div>` +
+    `<div class="media${it.poster ? ' motion' : ''}">${media}</div>` +
     `<div class="tags">${it.tags.map(x=>`<span>${x}</span>`).join('')}</div>` +
     `<a class="more" href="#contact">想做类似的？在线留言 ›</a></div>`
   );
@@ -372,16 +390,54 @@ items.forEach((it, i) => {
   b.setAttribute('aria-label', it.e);
   D.appendChild(b);
 });
-let cur = 0, timer = null;
+let cur = -1, timer = null, hovered = false;
+function schedule(ms) {
+  clearTimeout(timer);
+  if (!hovered && !document.hidden) timer = setTimeout(() => go(cur + 1), ms);
+}
+S.querySelectorAll('.motion video').forEach(v => {
+  const slide = v.closest('.slide'), idx = [...S.children].indexOf(slide);
+  const button = slide.querySelector('.play-film'), label = slide.querySelector('.frame-caption');
+  v.onplaying = () => {button.hidden = true; if (idx === cur) clearTimeout(timer)};
+  v.onwaiting = () => {if (idx === cur) schedule(16000)};
+  v.ontimeupdate = () => {
+    const steps = items[idx].stages;
+    if (steps) label.textContent = '功能演示 · ' + steps.filter(s => v.currentTime >= s[0]).at(-1)[1];
+  };
+  v.onended = () => {
+    if (idx !== cur) return;
+    if (hovered) {v.currentTime = 0; v.play().catch(()=>{button.hidden=false})}
+    else go(cur + 1);
+  };
+  v.onerror = () => {if (idx === cur) schedule(5000)};
+  button.onclick = () => v.play().catch(()=>{button.hidden=false});
+});
 function go(i) {
+  const old = S.children[cur]?.querySelector('.motion video');
+  if (old) old.pause();
   cur = (i + items.length) % items.length;
   [...S.children].forEach((el, k) => el.classList.toggle('on', k === cur));
   [...D.children].forEach((el, k) => el.classList.toggle('on', k === cur));
-  clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000);
+  const v = S.children[cur].querySelector('.motion video');
+  if (!v) {schedule(5000);return}
+  schedule(16000);
+  v.currentTime = 0; v.muted = true;
+  v.play().catch(() => {
+    if (S.children[cur].contains(v)) {v.parentNode.querySelector('.play-film').hidden=false;schedule(7000)}
+  });
 }
 go(0);
-S.addEventListener('mouseenter', () => clearInterval(timer));
-S.addEventListener('mouseleave', () => go(cur));
+S.addEventListener('mouseenter', () => {hovered=true;clearTimeout(timer)});
+S.addEventListener('mouseleave', () => {
+  hovered=false;
+  const video = S.children[cur].querySelector('.motion video');
+  if (!video || video.paused) schedule(5000);
+  else if (video.readyState < 3) schedule(16000);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {clearTimeout(timer);S.children[cur].querySelector('.motion video')?.pause()}
+  else go(cur);
+});
 let sx = null;
 S.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
 S.addEventListener('touchend', e => {
